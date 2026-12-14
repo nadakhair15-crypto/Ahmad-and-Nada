@@ -3,521 +3,397 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دعوة زفاف أحمد وندى</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#08172f;
+ color:#f5f2ed;
+ font-family:'Amiri',serif;
+ text-align:center;
 }
 
-body {
-  margin: 0;
-  background: #08172f;
-  color: #f5f2ed;
-  font-family: 'Amiri', serif;
-  text-align: center;
+.cover{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+ background:radial-gradient(circle,#254267,#08172f 75%);
 }
 
-/* ENVELOPE */
-
-.cover {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
-  background:
-    radial-gradient(circle at center, #254267, #08172f 75%);
+.envelope{
+ width:min(390px,90vw);
+ padding:55px 20px;
+ background:linear-gradient(145deg,#193557,#08172f);
+ border:1px solid #c5c9d1;
+ outline:1px solid #929eaf;
+ outline-offset:8px;
+ box-shadow:0 20px 60px #0008;
 }
 
-.envelope {
-  width: min(390px, 90vw);
-  padding: 55px 20px;
-  background: linear-gradient(145deg, #193557, #08172f);
-  border: 1px solid #c5c9d1;
-  outline: 1px solid #929eaf;
-  outline-offset: 8px;
-  box-shadow: 0 20px 60px #0008;
+.english{
+ font-family:'Cormorant Garamond',serif;
+ font-size:19px;
+ letter-spacing:2px;
+ direction:ltr;
+ color:#d9dce2;
 }
 
-.envelope .english {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
-  letter-spacing: 2px;
-  direction: ltr;
-  color: #d9dce2;
+.envelope h1{
+ font-size:37px;
+ color:#f4f0e9;
+ margin:22px 0;
 }
 
-.envelope h1 {
-  font-size: 36px;
-  color: #f4f0e9;
-  margin: 20px 0;
+.seal{
+ width:85px;
+ height:85px;
+ border-radius:50%;
+ margin:25px auto;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:#172944;
+ font-size:30px;
+ background:linear-gradient(145deg,#f5f2ed,#aeb7c5);
+ border:4px double #52617a;
 }
 
-.seal {
-  width: 85px;
-  height: 85px;
-  border-radius: 50%;
-  margin: 25px auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #172944;
-  font-size: 28px;
-  background: linear-gradient(145deg, #f5f2ed, #aeb7c5);
-  border: 4px double #52617a;
+.envelope p{
+ font-size:20px;
+ color:#e6e5e4;
 }
 
-.envelope p {
-  font-size: 20px;
-  color: #e6e5e4;
+.open-button{
+ background:transparent;
+ border:1px solid #d5d5d5;
+ color:white;
+ padding:13px 32px;
+ font-family:inherit;
+ font-size:19px;
+ cursor:pointer;
 }
 
-.open-button {
-  background: transparent;
-  border: 1px solid #d5d5d5;
-  color: white;
-  padding: 13px 32px;
-  font-family: inherit;
-  font-size: 19px;
-  cursor: pointer;
-  transition: .3s;
+.invitation{
+ display:none;
+ min-height:100vh;
+ padding:25px 12px;
+ background:#08172f;
 }
 
-.open-button:hover {
-  background: #ffffff20;
+.invitation.show{
+ display:block;
+ animation:appear 1.2s ease;
 }
 
-/* INVITATION */
-
-.invitation {
-  display: none;
-  min-height: 100vh;
-  padding: 30px 15px;
-  background: #08172f;
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
-.invitation.show {
-  display: block;
-  animation: appear 1.2s ease;
+.photo-card{
+ position:relative;
+ overflow:hidden;
+ max-width:560px;
+ min-height:900px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:
+ linear-gradient(
+  to bottom,
+  rgba(5,14,31,.48),
+  rgba(5,14,31,.45) 45%,
+  rgba(5,14,31,.78)
+ ),
+ url('children.png') center center/cover no-repeat;
+ border:2px solid #c2c4c9;
+ box-shadow:0 15px 50px #0008;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.inner{
+ width:100%;
+ padding:35px 17px;
+ position:relative;
+ z-index:1;
 }
 
-/* PHOTO BACKGROUND PLACEHOLDER */
-
-.photo-card {
-  position: relative;
-  overflow: hidden;
-  max-width: 560px;
-  min-height: 900px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  /* هنضيف صورة الطفلين هنا لاحقاً */
-  background:
-    linear-gradient(145deg, #1b3455, #08172f 75%);
-
-  border: 2px solid #c2c4c9;
-  box-shadow: 0 15px 50px #0008;
+.eyebrow{
+ font-family:'Cormorant Garamond',serif;
+ font-size:19px;
+ letter-spacing:2px;
+ direction:ltr;
+ color:#e6e4e0;
+ line-height:1.5;
 }
 
-.inner {
-  width: 100%;
-  padding: 40px 20px;
-  position: relative;
-  z-index: 1;
+.names{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:0;
+ margin:25px auto;
 }
 
-.eyebrow {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
-  letter-spacing: 2px;
-  direction: ltr;
-  color: #e6e4e0;
+.names img{
+ display:block;
+ width:min(78%,330px);
+ height:125px;
+ object-fit:contain;
+ filter:drop-shadow(0 2px 5px #0008);
 }
 
-.intro {
-  font-size: 21px;
-  line-height: 2;
-  color: #f4f0e9;
+.line{
+ width:75px;
+ height:1px;
+ background:#d3d4d7;
+ margin:22px auto;
 }
 
-/* NAMES */
-
-.names {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  margin: 25px auto;
+.message{
+ font-size:22px;
+ line-height:2;
+ color:#fff;
 }
 
-.name {
-  font-size: 58px;
-  color: #f1eee9;
-  line-height: 1.5;
-  text-shadow: 0 2px 8px #0007;
+.month{
+ font-family:'Cormorant Garamond',serif;
+ font-size:28px;
+ direction:ltr;
+ color:#f5f2ed;
+ margin-top:25px;
 }
 
-.amp {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 35px;
-  direction: ltr;
-  color: #c8cbd2;
+.date{
+ font-family:'Cormorant Garamond',serif;
+ font-size:40px;
+ direction:ltr;
+ margin:8px;
+ color:#fff;
 }
 
-/* DECORATION */
-
-.line {
-  width: 75px;
-  height: 1px;
-  background: #d3d4d7;
-  margin: 23px auto;
+.day{
+ font-size:21px;
+ color:#e2e4e9;
 }
 
-.message {
-  font-size: 22px;
-  line-height: 2;
-  color: #fff;
+.countdown{
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ direction:ltr;
+ margin:25px 0;
+ flex-wrap:wrap;
 }
 
-/* DATE */
-
-.month {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 27px;
-  direction: ltr;
-  color: #f5f2ed;
-  margin-top: 25px;
+.unit{
+ min-width:65px;
+ padding:10px 5px;
+ background:#102744dd;
+ border:1px solid #c6c9d0;
 }
 
-.date {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 40px;
-  direction: ltr;
-  margin: 8px;
-  color: #fff;
+.unit strong{
+ display:block;
+ font-family:'Cormorant Garamond',serif;
+ font-size:27px;
 }
 
-.day {
-  font-size: 21px;
-  color: #e2e4e9;
+.unit span{font-size:13px}
+
+.venue{
+ font-family:'Cormorant Garamond',serif;
+ font-size:28px;
+ direction:ltr;
+ color:#fff;
+ margin:15px 0 5px;
 }
 
-/* COUNTDOWN */
-
-.countdown {
-  display: flex;
-  justify-content: center;
-  gap: 9px;
-  direction: ltr;
-  margin: 25px 0;
-  flex-wrap: wrap;
+.address{
+ font-size:21px;
+ color:#eee;
+ line-height:1.8;
 }
 
-.unit {
-  min-width: 65px;
-  padding: 10px 5px;
-  background: #102744cc;
-  border: 1px solid #c6c9d0;
+.map-button{
+ display:inline-block;
+ text-decoration:none;
+ color:#10203a;
+ background:#e5e5e5;
+ padding:13px 28px;
+ margin:18px auto;
+ font-family:'Cormorant Garamond',serif;
+ font-size:19px;
+ direction:ltr;
+ border:1px solid white;
 }
 
-.unit strong {
-  display: block;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 27px;
+.footer{
+ font-size:22px;
+ margin-top:25px;
+ color:#f5f2ed;
 }
 
-.unit span {
-  font-size: 13px;
+@media(max-width:480px){
+ .photo-card{min-height:850px}
+ .names img{height:110px;width:85%}
+ .message{font-size:19px}
+ .unit{min-width:58px}
 }
-
-/* VENUE */
-
-.venue {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
-  direction: ltr;
-  color: #fff;
-  margin: 15px 0 5px;
-}
-
-.address {
-  font-size: 21px;
-  color: #eee;
-  line-height: 1.8;
-}
-
-.map-button {
-  display: inline-block;
-  text-decoration: none;
-  color: #10203a;
-  background: #e5e5e5;
-  padding: 13px 28px;
-  margin: 18px auto;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
-  direction: ltr;
-  border: 1px solid white;
-  transition: .3s;
-}
-
-.map-button:hover {
-  background: white;
-  transform: scale(1.04);
-}
-
-.footer {
-  font-size: 22px;
-  margin-top: 25px;
-  color: #f5f2ed;
-}
-
-.signature {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
-  direction: ltr;
-  letter-spacing: 2px;
-  color: #d5d5d5;
-}
-
-@media (max-width: 480px) {
-  .photo-card {
-    min-height: 850px;
-  }
-
-  .name {
-    font-size: 52px;
-  }
-
-  .message {
-    font-size: 19px;
-  }
-
-  .unit {
-    min-width: 58px;
-  }
-}
-
 </style>
 </head>
 
 <body>
 
-<!-- ENVELOPE -->
-
 <section class="cover" id="cover">
+ <div class="envelope">
 
-  <div class="envelope">
+  <div class="english">A SPECIAL INVITATION</div>
 
-    <div class="english">A SPECIAL INVITATION</div>
+  <h1>دعوة زفاف</h1>
 
-    <h1>دعوة زفاف</h1>
+  <div class="seal">♥</div>
 
-    <div class="seal">♥</div>
+  <p>وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
 
-    <p>يسعدنا أن تكونوا جزءاً من فرحتنا</p>
+  <button class="open-button" onclick="openInvitation()">
+   افتح الدعوة ♥
+  </button>
 
-    <button class="open-button" onclick="openInvitation()">
-      افتح الدعوة ♥
-    </button>
-
-  </div>
-
+ </div>
 </section>
-
-
-<!-- MAIN INVITATION -->
 
 <section class="invitation" id="invitation">
 
-  <div class="photo-card">
+ <div class="photo-card">
 
-    <div class="inner">
+  <div class="inner">
 
-      <div class="eyebrow">SAVE THE DATE</div>
+   <div class="eyebrow">SAVE THE DATE</div>
 
-      <div class="eyebrow">
-        WITH ALL OUR LOVE, WE INVITE YOU
-        TO CELEBRATE OUR WEDDING
-      </div>
+   <div class="eyebrow">
+    WITH ALL OUR LOVE, WE INVITE YOU
+    TO CELEBRATE OUR WEDDING
+   </div>
 
+   <div class="names">
+    <img src="ahmed-calligraphy.png" alt="أحمد">
+    <img src="nada-calligraphy.png" alt="ندى">
+   </div>
 
-      <!-- NAMES -->
+   <div class="line"></div>
 
-      <div class="names">
+   <p class="message">
+    بفرحةٍ تكتمل بوجودكم،
+    <br>
+    ندعوكم لمشاركتنا أجمل لحظات العمر.
+   </p>
 
-        <div class="name">أحمد</div>
+   <div class="line"></div>
 
-        <div class="amp">&</div>
+   <div class="month">JANUARY 2027</div>
 
-        <div class="name">ندى</div>
+   <div class="date">01 . 01 . 2027</div>
 
-      </div>
+   <div class="day">FRIDAY | الجمعة</div>
 
+   <div class="countdown">
 
-      <div class="line"></div>
-
-
-      <!-- INVITATION MESSAGE -->
-
-      <p class="message">
-        بفرحةٍ تكتمل بوجودكم،
-        <br>
-        ندعوكم لمشاركتنا أجمل لحظات العمر.
-      </p>
-
-
-      <div class="line"></div>
-
-
-      <!-- DATE -->
-
-      <div class="month">JANUARY 2027</div>
-
-      <div class="date">01 . 01 . 2027</div>
-
-      <div class="day">FRIDAY | الجمعة</div>
-
-
-      <!-- COUNTDOWN -->
-
-      <div class="countdown">
-
-        <div class="unit">
-          <strong id="days">00</strong>
-          <span>DAYS</span>
-        </div>
-
-        <div class="unit">
-          <strong id="hours">00</strong>
-          <span>HOURS</span>
-        </div>
-
-        <div class="unit">
-          <strong id="minutes">00</strong>
-          <span>MINUTES</span>
-        </div>
-
-        <div class="unit">
-          <strong id="seconds">00</strong>
-          <span>SECONDS</span>
-        </div>
-
-      </div>
-
-
-      <div class="line"></div>
-
-
-      <!-- VENUE -->
-
-      <div class="venue">THE PALACE VENUE</div>
-
-      <p class="address">
-        جمعية عرابي – العبور
-      </p>
-
-
-      <!-- GOOGLE MAPS -->
-
-      <a
-        class="map-button"
-        href="https://maps.app.goo.gl/Ug541bD17vHQbXYy9?g_st=aw"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        📍 VIEW LOCATION
-
-      </a>
-
-
-      <div class="line"></div>
-
-
-      <p class="footer">
-        وجودكم هو أجمل هدية لنا ♥
-      </p>
-
-      <div class="signature">
-        WITH LOVE
-      </div>
-
+    <div class="unit">
+     <strong id="days">00</strong>
+     <span>DAYS</span>
     </div>
 
-  </div>
+    <div class="unit">
+     <strong id="hours">00</strong>
+     <span>HOURS</span>
+    </div>
 
+    <div class="unit">
+     <strong id="minutes">00</strong>
+     <span>MINUTES</span>
+    </div>
+
+    <div class="unit">
+     <strong id="seconds">00</strong>
+     <span>SECONDS</span>
+    </div>
+
+   </div>
+
+   <div class="line"></div>
+
+   <div class="venue">THE PALACE VENUE</div>
+
+   <p class="address">
+    جمعية عرابي – العبور
+   </p>
+
+   <a
+    class="map-button"
+    href="https://maps.app.goo.gl/Ug541bD17vHQbXYy9?g_st=aw"
+    target="_blank"
+    rel="noopener noreferrer">
+    📍 VIEW LOCATION
+   </a>
+
+   <div class="line"></div>
+
+   <p class="footer">
+    وجودكم هو أجمل هدية لنا ♥
+   </p>
+
+   <div class="eyebrow">WITH LOVE</div>
+
+  </div>
+ </div>
 </section>
 
-
-<!-- JAVASCRIPT -->
-
 <script>
-
-function openInvitation() {
-
-  document.getElementById('cover').style.display = 'none';
-
-  document.getElementById('invitation').classList.add('show');
-
-  window.scrollTo(0, 0);
-
+function openInvitation(){
+ document.getElementById('cover').style.display='none';
+ document.getElementById('invitation').classList.add('show');
+ window.scrollTo(0,0);
 }
 
+function updateCountdown(){
 
-function updateCountdown() {
+ const target =
+ new Date('2027-01-01T00:00:00+02:00').getTime();
 
-  const target = new Date(
-    '2027-01-01T00:00:00+02:00'
-  ).getTime();
+ const distance=target-Date.now();
 
-  const distance = target - Date.now();
+ if(distance<=0){
+  ['days','hours','minutes','seconds'].forEach(id=>{
+   document.getElementById(id).textContent='00';
+  });
+  return;
+ }
 
-  if (distance <= 0) {
+ document.getElementById('days').textContent=
+ Math.floor(distance/86400000);
 
-    ['days','hours','minutes','seconds'].forEach(id => {
-      document.getElementById(id).textContent = '00';
-    });
+ document.getElementById('hours').textContent=
+ Math.floor(distance%86400000/3600000);
 
-    return;
+ document.getElementById('minutes').textContent=
+ Math.floor(distance%3600000/60000);
 
-  }
-
-  document.getElementById('days').textContent =
-    Math.floor(distance / 86400000);
-
-  document.getElementById('hours').textContent =
-    Math.floor((distance % 86400000) / 3600000);
-
-  document.getElementById('minutes').textContent =
-    Math.floor((distance % 3600000) / 60000);
-
-  document.getElementById('seconds').textContent =
-    Math.floor((distance % 60000) / 1000);
-
+ document.getElementById('seconds').textContent=
+ Math.floor(distance%60000/1000);
 }
 
 updateCountdown();
-
-setInterval(updateCountdown, 1000);
-
+setInterval(updateCountdown,1000);
 </script>
 
 </body>
