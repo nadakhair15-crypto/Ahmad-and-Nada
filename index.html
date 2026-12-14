@@ -1,180 +1,629 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10294b">
-  <title>Ahmed &amp; Nada | Wedding Invitation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root{--navy:#10294b;--navy-dark:#081a32;--cream:#f5f0e7;--gold:#c8ad78;--white:#fffdf8}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-snap-type:y proximity}
-    body{margin:0;background:var(--navy-dark);color:var(--white);font-family:"Cormorant Garamond",Georgia,serif}
-    section{min-height:100svh;position:relative;scroll-snap-align:start}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10294b">
+<meta name="color-scheme" content="light">
+<title>Ahmed &amp; Nada | Wedding Invitation</title>
 
-    /* PAGE 1 — the actual navy envelope image */
-    .cover{min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:30px 16px 80px;background:radial-gradient(ellipse at center,#fffefa 0,#f5f0e7 72%,#e9e1d4 100%);color:var(--navy)}
-    .cover:before{content:"";position:absolute;inset:15px;border:1px solid #10294b2b;pointer-events:none}
-    .cover-inner{width:min(100%,850px);display:flex;flex-direction:column;align-items:center;gap:clamp(22px,5vh,38px);z-index:1}
-    .envelope-button{position:relative;display:block;width:min(94vw,760px);height:clamp(250px,58vw,480px);max-height:58svh;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 18px 22px #07182d38);-webkit-tap-highlight-color:transparent}
-    .envelope-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:3px}
-    .open-label{direction:ltr;border:0;background:transparent;color:#fffdf8;text-shadow:0 2px 8px #07182d;position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:100%;padding:14px 8px;font-size:clamp(15px,3vw,21px);letter-spacing:.27em;text-align:center;text-transform:uppercase;cursor:pointer}
-    .envelope-button:focus-visible,.open-label:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
-    .cover.opening .envelope-image{animation:envelopeOpen .95s ease forwards}
-    @keyframes envelopeOpen{0%{transform:scale(1);opacity:1}55%{transform:scale(1.045);opacity:.9}100%{transform:scale(1.08);opacity:.25}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 
-    /* PAGE 2 — children photo, names and full Quranic verse */
-    .photo-page{display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;padding:24px 14px;background:#101b2b}
-    .photo-page:before{content:"";position:absolute;z-index:-2;inset:0;background:url("children.png") center/cover no-repeat}
-    .photo-page:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#050c195c,#050c196e 48%,#050c1980)}
-    .photo-content{width:min(100%,620px);min-height:calc(100svh - 48px);border:1px solid #ffffff78;box-shadow:inset 0 0 0 7px #ffffff0a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 13px;gap:clamp(12px,2.2vh,19px)}
-    .save-date{direction:ltr;font-size:clamp(18px,4vw,25px);letter-spacing:.19em;line-height:1.3}
-    .invite-line{direction:ltr;max-width:470px;padding:0 8px;font-size:clamp(13px,3vw,18px);letter-spacing:.12em;line-height:1.5}
-    .names{direction:ltr;width:100%;display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,22px);margin:3px 0}
-    .names img{display:block;width:clamp(112px,25vw,155px);height:clamp(72px,16vw,100px);object-fit:contain;filter:brightness(0) invert(1)}
-    .heart{font-family:Arial,sans-serif;color:#fff;font-size:clamp(25px,5vw,34px);line-height:1}
-    .rule{width:100px;height:1px;background:#ffffff9c;margin:1px 0}
-    .bismillah,.quran{font-family:"Amiri",serif;color:#fff;text-shadow:0 2px 8px #0008}
-    .bismillah{font-size:clamp(22px,5vw,29px)}
-    .quran{font-size:clamp(21px,5.1vw,30px);line-height:1.75;max-width:540px;padding:0 4px}
-    .date{direction:ltr;font-size:clamp(38px,9vw,55px);letter-spacing:0;line-height:1.1;white-space:nowrap;margin-top:2px}
-    .weekday{direction:ltr;font-size:clamp(18px,4.3vw,25px);letter-spacing:.02em}
+<style>
+:root {
+  color-scheme: only light;
+  --navy: #10294b;
+  --navy-dark: #081a32;
+  --white: #fffdf8;
+  --gold: #c8ad78;
+}
 
-    /* PAGE 3 — the uploaded blossom-and-branches background */
-    .details-page{display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;padding:30px 16px 70px;text-align:center;background:var(--navy)}
-    .details-page:before{content:"";position:absolute;z-index:-2;inset:0;background:url("ChatGPT%20Image%20Dec%2014%2C%202026%2C%2010_07_48%20AM.webp") center/cover no-repeat}
-    .details-page:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#061a3566,#061a3580)}
-    .details-content{width:min(100%,620px);min-height:calc(100svh - 60px);padding:34px 17px;border:1px solid #ffffff62;box-shadow:inset 0 0 0 7px #ffffff0a;background:#06162c20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,26px)}
-    .countdown-title{direction:ltr;font-size:clamp(17px,4vw,24px);letter-spacing:.16em}
-    .countdown{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.8vw,12px);direction:ltr}
-    .time-box{min-width:0;padding:15px 3px 13px;background:#071a35e8;border:1px solid #c8ad786b;box-shadow:0 5px 16px #0003}
-    .time-number{display:block;font-size:clamp(26px,7vw,42px);line-height:1.1;font-variant-numeric:tabular-nums}
-    .time-label{display:block;margin-top:7px;font-size:clamp(10px,2.7vw,15px);letter-spacing:.04em;text-transform:uppercase}
-    .rule-light{width:100px;height:1px;background:#ffffff8c}
-    .venue{direction:ltr;font-size:clamp(27px,7vw,42px);letter-spacing:.07em;line-height:1.2}
-    .venue-ar{font-family:"Amiri",serif;font-size:clamp(22px,5.5vw,30px)}
-    .location-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:min(100%,350px);min-height:64px;padding:14px 18px;border:1px solid #c8ad7890;background:#0b1d35ed;color:#fffdf8;text-decoration:none;font-size:clamp(18px,4.5vw,23px);letter-spacing:.05em;direction:ltr;transition:background .2s,transform .2s}
-    .location-button:hover{background:#19395f;transform:translateY(-2px)}
+* {
+  box-sizing: border-box;
+  forced-color-adjust: none;
+}
 
-    .music-button{position:fixed;z-index:30;right:19px;bottom:20px;width:54px;height:54px;border-radius:50%;border:1px solid #c8ad78;background:#10294bf2;color:#fff0cf;font-size:23px;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 18px #0005}
-    .music-button.playing{background:#244a75}
-    @media(min-width:700px){.photo-content{min-height:760px}.details-content{min-height:700px}}
-    @media(max-width:380px){.photo-content{padding-inline:8px}.names{gap:7px}.names img{width:clamp(100px,29vw,120px)}.countdown{gap:4px}.time-box{padding-inline:1px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-  </style>
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  background: #081a32 !important;
+  color-scheme: only light;
+}
+
+body {
+  margin: 0;
+  background: #081a32 !important;
+  color: #fffdf8 !important;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color-scheme: only light;
+}
+
+section {
+  min-height: 100svh;
+  position: relative;
+  scroll-snap-align: start;
+}
+
+/* PAGE 1: NAVY ENVELOPE */
+.cover {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 25px 12px 45px;
+  background: radial-gradient(
+    ellipse at center,
+    #fffefa 0,
+    #f5f0e7 72%,
+    #e9e1d4 100%
+  ) !important;
+  color: #10294b !important;
+}
+
+.cover:before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid #10294b2b;
+  pointer-events: none;
+}
+
+.cover-inner {
+  width: min(100%, 850px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.envelope-button {
+  position: relative;
+  display: block;
+  width: min(96vw, 760px);
+  height: clamp(250px, 58vw, 480px);
+  max-height: 65svh;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  cursor: pointer;
+  filter: drop-shadow(0 18px 22px #07182d38);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 3px;
+}
+
+.open-label {
+  direction: ltr;
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: 100%;
+  padding: 14px 8px;
+  border: 0;
+  background: transparent !important;
+  color: #fffdf8 !important;
+  text-shadow: 0 2px 8px #07182d;
+  font-size: clamp(15px, 3vw, 21px);
+  letter-spacing: .27em;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cover.opening .envelope-image {
+  animation: envelopeOpen .95s ease forwards;
+}
+
+@keyframes envelopeOpen {
+  0% { transform: scale(1); opacity: 1; }
+  55% { transform: scale(1.045); opacity: .9; }
+  100% { transform: scale(1.08); opacity: .25; }
+}
+
+/* PAGE 2: CHILDREN PHOTO AND INVITATION */
+.photo-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 24px 14px;
+  background: #101b2b !important;
+  color: #fff !important;
+}
+
+.photo-page:before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: url("children.png") center/cover no-repeat;
+}
+
+.photo-page:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #050c195c,
+    #050c196e 48%,
+    #050c1980
+  );
+}
+
+.photo-content {
+  width: min(100%, 620px);
+  min-height: calc(100svh - 48px);
+  border: 1px solid #ffffff78;
+  box-shadow: inset 0 0 0 7px #ffffff0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 13px;
+  gap: clamp(12px, 2.2vh, 19px);
+  color: #fff !important;
+}
+
+.save-date {
+  direction: ltr;
+  font-size: clamp(18px, 4vw, 25px);
+  letter-spacing: .19em;
+  line-height: 1.3;
+  color: #fff !important;
+}
+
+.invite-line {
+  direction: ltr;
+  max-width: 470px;
+  padding: 0 8px;
+  font-size: clamp(13px, 3vw, 18px);
+  letter-spacing: .12em;
+  line-height: 1.5;
+  color: #fff !important;
+}
+
+/* Names: Ahmed right, heart center, Nada left */
+.names {
+  direction: rtl;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 2vw, 18px);
+  margin: 3px 0;
+}
+
+.names img {
+  display: block;
+  height: auto;
+  object-fit: contain;
+  filter: none;
+  flex: 0 0 auto;
+}
+
+.names .ahmed {
+  width: clamp(155px, 39vw, 205px);
+}
+
+.names .nada {
+  width: clamp(78px, 20vw, 105px);
+}
+
+.heart {
+  font-family: Arial, sans-serif;
+  color: #ffffff !important;
+  font-size: clamp(25px, 5vw, 34px);
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.rule {
+  width: 100px;
+  height: 1px;
+  background: #ffffff9c;
+  margin: 1px 0;
+}
+
+.bismillah,
+.quran {
+  font-family: "Amiri", serif;
+  color: #fff !important;
+  text-shadow: 0 2px 8px #0008;
+}
+
+.bismillah {
+  font-size: clamp(22px, 5vw, 29px);
+}
+
+.quran {
+  font-size: clamp(21px, 5.1vw, 30px);
+  line-height: 1.75;
+  max-width: 540px;
+  padding: 0 4px;
+}
+
+.date {
+  direction: ltr;
+  font-size: clamp(38px, 9vw, 55px);
+  letter-spacing: 0;
+  line-height: 1.1;
+  white-space: nowrap;
+  margin-top: 2px;
+  color: #fff !important;
+}
+
+.weekday {
+  direction: ltr;
+  font-size: clamp(18px, 4.3vw, 25px);
+  letter-spacing: .02em;
+  color: #fff !important;
+}
+
+/* PAGE 3: COUNTDOWN AND LOCATION */
+.details-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 30px 16px 70px;
+  text-align: center;
+  background: #10294b !important;
+  color: #fff !important;
+}
+
+.details-page:before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: url("ChatGPT%20Image%20Dec%2014%2C%202026%2C%2010_07_48%20AM.webp") center/cover no-repeat;
+}
+
+.details-page:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, #061a3566, #061a3580);
+}
+
+.details-content {
+  width: min(100%, 620px);
+  min-height: calc(100svh - 60px);
+  padding: 34px 17px;
+  border: 1px solid #ffffff62;
+  box-shadow: inset 0 0 0 7px #ffffff0a;
+  background: #06162c40 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3vh, 26px);
+  color: #fff !important;
+}
+
+.countdown-title {
+  direction: ltr;
+  font-size: clamp(17px, 4vw, 24px);
+  letter-spacing: .16em;
+  color: #fff !important;
+}
+
+.countdown {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1.8vw, 12px);
+  direction: ltr;
+}
+
+.time-box {
+  min-width: 0;
+  padding: 15px 3px 13px;
+  background: #071a35 !important;
+  border: 1px solid #c8ad78;
+  box-shadow: 0 5px 16px #0003;
+  color: #fff !important;
+}
+
+.time-number {
+  display: block;
+  font-size: clamp(26px, 7vw, 42px);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: #fff !important;
+}
+
+.time-label {
+  display: block;
+  margin-top: 7px;
+  font-size: clamp(10px, 2.7vw, 15px);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #fff !important;
+}
+
+.rule-light {
+  width: 100px;
+  height: 1px;
+  background: #ffffff8c;
+}
+
+.venue {
+  direction: ltr;
+  font-size: clamp(27px, 7vw, 42px);
+  letter-spacing: .07em;
+  line-height: 1.2;
+  color: #fff !important;
+}
+
+.venue-ar {
+  font-family: "Amiri", serif;
+  font-size: clamp(22px, 5.5vw, 30px);
+  color: #fff !important;
+}
+
+.location-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(100%, 350px);
+  min-height: 64px;
+  padding: 14px 18px;
+  border: 1px solid #c8ad78;
+  background: #0b1d35 !important;
+  color: #fffdf8 !important;
+  text-decoration: none;
+  font-size: clamp(18px, 4.5vw, 23px);
+  letter-spacing: .05em;
+  direction: ltr;
+}
+
+.location-button:hover {
+  background: #19395f !important;
+}
+
+/* MUSIC */
+.music-button {
+  position: fixed;
+  z-index: 30;
+  right: 19px;
+  bottom: 20px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid #c8ad78;
+  background: #10294b !important;
+  color: #fff0cf !important;
+  font-size: 23px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #0005;
+}
+
+.music-button.playing {
+  background: #244a75 !important;
+}
+
+@media (min-width: 700px) {
+  .photo-content { min-height: 760px; }
+  .details-content { min-height: 700px; }
+}
+
+@media (max-width: 380px) {
+  .photo-content { padding-inline: 8px; }
+  .names { gap: 5px; }
+  .names .ahmed { width: 39vw; }
+  .names .nada { width: 20vw; }
+  .countdown { gap: 4px; }
+  .time-box { padding-inline: 1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
+
 <body>
-  <main>
-    <!-- PAGE 1: tap the navy envelope to open the invitation -->
-    <section class="cover" id="cover" aria-label="Wedding invitation envelope">
-      <div class="cover-inner">
-        <button class="envelope-button" id="openInvitation" type="button" aria-label="Open the invitation">
-          <img class="envelope-image" src="Elegant%20Navy%20Floral%20Wax%20Seal%20Envelope.png" alt="Navy blue floral wax seal envelope">
-          <span class="open-label">OPEN THE INVITATION</span>
-        </button>
+<main>
+
+<!-- PAGE 1: ENVELOPE -->
+<section class="cover" id="cover" aria-label="Wedding invitation envelope">
+  <div class="cover-inner">
+    <button class="envelope-button" id="openInvitation" type="button" aria-label="Open the invitation">
+      <img class="envelope-image"
+           src="Elegant%20Navy%20Floral%20Wax%20Seal%20Envelope.png"
+           alt="Navy blue floral wax seal envelope">
+      <span class="open-label">OPEN THE INVITATION</span>
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 2: CHILDREN PHOTO AND INVITATION -->
+<section class="photo-page" id="invitation" aria-label="Wedding invitation">
+  <div class="photo-content">
+
+    <div class="save-date">SAVE THE DATE</div>
+
+    <div class="invite-line">
+      WITH ALL OUR LOVE, WE INVITE YOU TO CELEBRATE OUR WEDDING
+    </div>
+
+    <div class="names" aria-label="Ahmed and Nada">
+      <img class="ahmed" src="ahmed-calligraphy.png" alt="أحمد">
+      <span class="heart" aria-hidden="true">♥</span>
+      <img class="nada" src="nada-calligraphy.png" alt="ندى">
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="bismillah">بسم الله الرحمن الرحيم</div>
+
+    <div class="quran">
+      وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="date">01.01.2027</div>
+
+    <div class="weekday">FRIDAY <span>|</span> الجمعة</div>
+
+  </div>
+</section>
+
+<!-- PAGE 3: COUNTDOWN AND LOCATION ONLY -->
+<section class="details-page" id="details" aria-label="Countdown and location">
+  <div class="details-content">
+
+    <div class="countdown-title">COUNTING DOWN TO OUR DAY</div>
+
+    <div class="countdown" aria-live="off">
+      <div class="time-box">
+        <span class="time-number" id="days">000</span>
+        <span class="time-label">Days</span>
       </div>
-    </section>
-
-    <!-- PAGE 2: children photo, names, full verse, date and Friday -->
-    <section class="photo-page" id="invitation" aria-label="Wedding invitation">
-      <div class="photo-content">
-        <div class="save-date">SAVE THE DATE</div>
-        <div class="invite-line">WITH ALL OUR LOVE, WE INVITE YOU TO CELEBRATE OUR WEDDING</div>
-        <div class="names" aria-label="Ahmed and Nada">
-          <img src="ahmed-calligraphy.png" alt="أحمد">
-          <span class="heart" aria-hidden="true">♥</span>
-          <img src="nada-calligraphy.png" alt="ندى">
-        </div>
-        <div class="rule"></div>
-        <div class="bismillah">بسم الله الرحمن الرحيم</div>
-        <div class="quran">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div>
-        <div class="rule"></div>
-        <div class="date">01.01.2027</div>
-        <div class="weekday">FRIDAY <span aria-hidden="true">|</span> الجمعة</div>
+      <div class="time-box">
+        <span class="time-number" id="hours">00</span>
+        <span class="time-label">Hours</span>
       </div>
-    </section>
-
-    <!-- PAGE 3: countdown and location only; no names and no weekday -->
-    <section class="details-page" id="details" aria-label="Countdown and location">
-      <div class="details-content">
-        <div class="countdown-title">COUNTING DOWN TO OUR DAY</div>
-        <div class="countdown" aria-live="off">
-          <div class="time-box"><span class="time-number" id="days">000</span><span class="time-label">Days</span></div>
-          <div class="time-box"><span class="time-number" id="hours">00</span><span class="time-label">Hours</span></div>
-          <div class="time-box"><span class="time-number" id="minutes">00</span><span class="time-label">Minutes</span></div>
-          <div class="time-box"><span class="time-number" id="seconds">00</span><span class="time-label">Seconds</span></div>
-        </div>
-        <div class="rule-light"></div>
-        <div class="venue">THE PALACE VENUE</div>
-        <div class="venue-ar">جمعية عرابي – العبور</div>
-        <a class="location-button" href="https://www.google.com/maps/search/?api=1&amp;query=The+Palace+Venue+Orabi+Obour+Egypt" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">📍</span><span>VIEW LOCATION</span>
-        </a>
+      <div class="time-box">
+        <span class="time-number" id="minutes">00</span>
+        <span class="time-label">Minutes</span>
       </div>
-    </section>
-  </main>
+      <div class="time-box">
+        <span class="time-number" id="seconds">00</span>
+        <span class="time-label">Seconds</span>
+      </div>
+    </div>
 
-  <audio id="weddingMusic" preload="none" loop>
-    <source src="This%20love.mp3.m4a" type="audio/mp4">
-  </audio>
-  <button class="music-button" id="musicToggle" type="button" aria-label="Play music" title="Play or pause music">♫</button>
+    <div class="rule-light"></div>
 
-  <script>
-    const cover = document.getElementById("cover");
-    const openButton = document.getElementById("openInvitation");
-    const music = document.getElementById("weddingMusic");
-    const musicToggle = document.getElementById("musicToggle");
-    let invitationOpened = false;
+    <div class="venue">THE PALACE VENUE</div>
+    <div class="venue-ar">جمعية عرابي – العبور</div>
 
-    async function playMusic(){
-      try{
-        await music.play();
-        musicToggle.classList.add("playing");
-        musicToggle.textContent = "Ⅱ";
-        musicToggle.setAttribute("aria-label","Pause music");
-      }catch(error){
-        musicToggle.classList.remove("playing");
-        musicToggle.textContent = "♫";
-        musicToggle.setAttribute("aria-label","Play music");
-      }
-    }
-    function pauseMusic(){
-      music.pause();
-      musicToggle.classList.remove("playing");
-      musicToggle.textContent = "♫";
-      musicToggle.setAttribute("aria-label","Play music");
-    }
-    musicToggle.addEventListener("click",()=>music.paused?playMusic():pauseMusic());
+    <a class="location-button"
+       href="https://www.google.com/maps/dir/?api=1&destination=30.2138240%2C31.4891440&travelmode=driving"
+       target="_blank"
+       rel="noopener noreferrer">
+      <span aria-hidden="true">📍</span>
+      <span>VIEW LOCATION</span>
+    </a>
 
-    openButton.addEventListener("click",async()=>{
-      if(invitationOpened)return;
-      invitationOpened=true;
-      cover.classList.add("opening");
-      playMusic();
-      window.setTimeout(()=>{
-        document.getElementById("invitation").scrollIntoView({behavior:"smooth",block:"start"});
-      },650);
+  </div>
+</section>
+</main>
+
+<audio id="weddingMusic" preload="none" loop>
+  <source src="This%20love.mp3.m4a" type="audio/mp4">
+</audio>
+
+<button class="music-button" id="musicToggle"
+        type="button" aria-label="Play music" title="Play or pause music">
+  ♫
+</button>
+
+<script>
+const cover = document.getElementById("cover");
+const openButton = document.getElementById("openInvitation");
+const music = document.getElementById("weddingMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+let invitationOpened = false;
+
+async function playMusic() {
+  try {
+    await music.play();
+    musicToggle.classList.add("playing");
+    musicToggle.textContent = "Ⅱ";
+    musicToggle.setAttribute("aria-label", "Pause music");
+  } catch (error) {
+    musicToggle.classList.remove("playing");
+    musicToggle.textContent = "♫";
+    musicToggle.setAttribute("aria-label", "Play music");
+  }
+}
+
+function pauseMusic() {
+  music.pause();
+  musicToggle.classList.remove("playing");
+  musicToggle.textContent = "♫";
+  musicToggle.setAttribute("aria-label", "Play music");
+}
+
+musicToggle.addEventListener("click", () => {
+  music.paused ? playMusic() : pauseMusic();
+});
+
+openButton.addEventListener("click", () => {
+  if (invitationOpened) return;
+
+  invitationOpened = true;
+  cover.classList.add("opening");
+
+  playMusic();
+
+  window.setTimeout(() => {
+    document.getElementById("invitation").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
+  }, 650);
+});
 
-    // Wedding date: midnight at the venue's local time in Egypt (UTC+2).
-    const weddingDate = new Date("2027-01-01T00:00:00+02:00").getTime();
-    const pad = value => String(value).padStart(2,"0");
-    function updateCountdown(){
-      let remaining = Math.max(0,weddingDate-Date.now());
-      const day = Math.floor(remaining/86400000); remaining%=86400000;
-      const hour = Math.floor(remaining/3600000); remaining%=3600000;
-      const minute = Math.floor(remaining/60000); remaining%=60000;
-      const second = Math.floor(remaining/1000);
-      document.getElementById("days").textContent=String(day);
-      document.getElementById("hours").textContent=pad(hour);
-      document.getElementById("minutes").textContent=pad(minute);
-      document.getElementById("seconds").textContent=pad(second);
-    }
-    updateCountdown();
-    window.setInterval(updateCountdown,1000);
-  </script>
+/* Wedding date: Egypt local time */
+const weddingDate =
+  new Date("2027-01-01T00:00:00+02:00").getTime();
+
+const pad = value => String(value).padStart(2, "0");
+
+function updateCountdown() {
+  let remaining = Math.max(0, weddingDate - Date.now());
+
+  const day = Math.floor(remaining / 86400000);
+  remaining %= 86400000;
+
+  const hour = Math.floor(remaining / 3600000);
+  remaining %= 3600000;
+
+  const minute = Math.floor(remaining / 60000);
+  remaining %= 60000;
+
+  const second = Math.floor(remaining / 1000);
+
+  document.getElementById("days").textContent = String(day);
+  document.getElementById("hours").textContent = pad(hour);
+  document.getElementById("minutes").textContent = pad(minute);
+  document.getElementById("seconds").textContent = pad(second);
+}
+
+updateCountdown();
+window.setInterval(updateCountdown, 1000);
+</script>
+
 </body>
 </html>
